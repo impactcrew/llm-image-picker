@@ -1,6 +1,6 @@
 ---
 name: img
-description: Finds free, royalty-free photos on Pexels (and Pixabay when it has a key) and builds a page to pick from, with credits, a larger view, Download and Copy URL. Use when someone wants stock photos or images for a website, a post or a design, or asks to find pictures of something.
+description: Finds free stock photos on Pexels and Pixabay and builds a page to pick from. Use when someone wants pictures for a website, a post or a design.
 argument-hint: "[what to search for, commas for several]"
 ---
 
