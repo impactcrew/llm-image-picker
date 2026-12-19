@@ -7,17 +7,26 @@
 #       Saves the source's JSON answer to the output file and prints
 #       "saved <file> (HTTP <code>)", or the reason it could not.
 #
-# Keys come from the environment (PEXELS_API_KEY, PIXABAY_API_KEY) or from
-# the .env file in the current folder. The script never prints a key and
-# never puts one on a command line: it reaches curl through curl's own
-# configuration on standard input.
+# Keys (PEXELS_API_KEY, PIXABAY_API_KEY) are looked for, in order, in:
+#   1. the environment
+#   2. the .env file in the current folder, for keys kept with one project
+#   3. the file named by PACK_KEYS_FILE_IMAGE_SEARCH, set by an app that
+#      keeps one keys file for this pack across every project
+#   4. ~/.config/llm-image-picker/config, the keys file shared by every tool
+# The script never prints a key and never puts one on a command line: it
+# reaches curl through curl's own configuration on standard input.
 set -eu
+
+from_file() {
+  [ -n "$2" ] && [ -f "$2" ] && [ -r "$2" ] || return 0
+  sed -n "s/^[[:space:]]*$1[[:space:]]*=[[:space:]]*//p" "$2" 2>/dev/null | tail -n 1 | tr -d "\"'\r[:space:]"
+}
 
 key_for() {
   value=$(printenv "$1" 2>/dev/null || true)
-  if [ -z "$value" ] && [ -f .env ]; then
-    value=$(sed -n "s/^[[:space:]]*$1[[:space:]]*=[[:space:]]*//p" .env | tail -n 1 | tr -d "\"'\r[:space:]")
-  fi
+  [ -n "$value" ] || value=$(from_file "$1" .env)
+  [ -n "$value" ] || value=$(from_file "$1" "$(printenv PACK_KEYS_FILE_IMAGE_SEARCH 2>/dev/null || true)")
+  [ -n "$value" ] || value=$(from_file "$1" "${HOME:-}/.config/llm-image-picker/config")
   printf '%s' "$value"
 }
 
@@ -45,7 +54,7 @@ esac
 case "$source_name" in
   pexels)
     key=$(key_for PEXELS_API_KEY)
-    [ -n "$key" ] || { echo "no key: PEXELS_API_KEY is not in .env"; exit 3; }
+    [ -n "$key" ] || { echo "no key: PEXELS_API_KEY was not found"; exit 3; }
     [ "$count" -gt 80 ] && count=80
     [ "$count" -lt 1 ] && count=1
     case "$orientation" in
@@ -57,7 +66,7 @@ case "$source_name" in
     ;;
   pixabay)
     key=$(key_for PIXABAY_API_KEY)
-    [ -n "$key" ] || { echo "no key: PIXABAY_API_KEY is not in .env"; exit 3; }
+    [ -n "$key" ] || { echo "no key: PIXABAY_API_KEY was not found"; exit 3; }
     [ "$count" -gt 200 ] && count=200
     [ "$count" -lt 3 ] && count=3
     case "$orientation" in

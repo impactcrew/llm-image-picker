@@ -20,7 +20,11 @@ Run it with `sh` and that full path, never `./search.sh` (it is not marked as a 
 
 It prints `pexels: yes` or `pexels: no`, and the same for Pixabay. Pexels is needed; Pixabay is optional and adds illustrations and vector art.
 
-If Pexels says no, set it up. Never ask the person to type or paste a key into this chat: whatever is typed here is sent to the AI company and may be kept. The key goes in the project's `.env` file instead.
+If Pexels says no, set it up. Never ask the person to type or paste a key into this chat: whatever is typed here is sent to the AI company and may be kept. If they paste one anyway, tell them to make a new key on the site and use that one.
+
+First run `printenv PACK_KEYS_FILE_IMAGE_SEARCH`. If it prints a path, the app you are in keeps one keys file for this skill that works in every project. Do not write to it. Tell the person, in a few plain words, to get a free Pexels key at https://www.pexels.com/api/ (sign up, no card needed, then copy the key), paste it after `PEXELS_API_KEY=` in that file and save, and open it for them (on a Mac `open -t` and the path). Pixabay, if they want it, goes after `PIXABAY_API_KEY=` in the same file (step 5 says where to find it). Skip steps 1 to 4.
+
+If it prints nothing, the key goes in the project's `.env` file:
 
 1. Make sure `.env` in the project has a `PEXELS_API_KEY=` line, and a `PIXABAY_API_KEY=` line under it. Create `.env` if there is none. If it exists, add only a line that is missing, and never change or remove anything else in it.
 2. Make sure `.env` can never be shared: if the project has a `.gitignore`, it must have a `.env` line (add one if not); if the project keeps a history with git and has no `.gitignore`, create one holding `.env`.
