@@ -75,7 +75,7 @@ Which fields to use:
 
 ## 5. Show it
 
-Give the page's full path. When the session runs inside an app that shows the pages it names, such as Zeal, naming the path is enough and nothing should be opened. Otherwise open it: `open` on a Mac, `xdg-open` on Linux, `start` on Windows.
+Give the page's full path and open it: `open` on a Mac, `xdg-open` on Linux, `start` on Windows.
 
 Then check the pictures loaded, and offer other words, or to drop pictures they do not want and build the page again.
 
