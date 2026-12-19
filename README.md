@@ -10,7 +10,21 @@ credits.
 One file plus your own free API key. Works in any AI coding tool: Claude Code, Cursor,
 Aider, Gemini CLI, Codex, and others.
 
-## Setup
+## In Zeal
+
+Add it as a specialist: in Zeal's Settings, under Specialists, open "Your own specialists",
+paste this into "Or paste a GitHub link" and press Look inside:
+
+```
+https://github.com/impactcrew/llm-image-picker
+```
+
+Zeal shows every file, the script included, before you press Add. Then ask any session for
+pictures, or type `/img coffee beans`. The first time, it adds a `PEXELS_API_KEY=` line to
+your project's `.env` file and tells you where to get a free key; you paste the key into that
+file, never into the chat. The skill lives in `skills/img/`.
+
+## Setup in other tools
 
 ### 1. Install the command
 

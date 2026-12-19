@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "id": "image-search",
+  "name": "Image search",
+  "line": "Finds free photos on Pexels and Pixabay and builds a page to pick from, with credits and downloads.",
+  "by": "Impact Crew",
+  "version": "1",
+  "url": "https://github.com/impactcrew/llm-image-picker"
+}
